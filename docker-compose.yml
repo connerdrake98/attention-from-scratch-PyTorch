@@ -1,0 +1,17 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.gpu
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: ["python", "-m", "scripts.run", "train", "--config", "configs/default.yaml"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all

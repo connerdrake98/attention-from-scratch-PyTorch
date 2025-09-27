@@ -1,0 +1,36 @@
+# Minimal smoke configuration for quick local validation.
+data:
+  out_dir: "data/raw"
+  filename: "text_files/sample.txt"
+  min_freq: 1
+  unk_token: "<UNK>"
+
+tokenization:
+  spacy_model: "en_core_web_sm"
+
+training:
+  chunk_length: 4
+  batch_size: 2
+  lr: 0.001
+  n_steps: 2
+  eval_interval: 1
+  label_smoothing: 0.0
+  seed: 42
+  num_workers: 0
+
+model:
+  N: 1
+  d_model: 64
+  d_ff: 128
+  h: 4
+  dropout: 0.0
+  max_len: 500
+
+inference:
+  temperature: 1.0
+  eval_start_tokens: ["The"]
+  gen_tokens: 8
+
+io:
+  ckpt_dir: "outputs"
+  last_ckpt: "outputs/last.ckpt"

@@ -1,0 +1,64 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# virtualenv
+.venv/
+
+# Python cache/artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# project data, outputs, checkpoints
+data/
+outputs/
+.checkpoints/
+coverage.xml
+.coverage
+
+# PyTorch checkpoints
+*.ckpt
+
+# env files
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# coverage html
+htmlcov/
+
+# pip wheel metadata / caches
+pip-wheel-metadata/
+*.whl
+
+# pytest/mypy cache
+.pytest_cache/
+.mypy_cache/
+
+# IDE/editor
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# OS files
+.DS_Store
+
+# Docker
+*.tar
+
+# logs
+*.log
+

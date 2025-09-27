@@ -1,0 +1,16 @@
+FROM pytorch/pytorch:2.3.1-cuda11.8-cudnn8-runtime
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential curl && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY requirements.txt /app/
+RUN pip install --no-cache-dir -r requirements.txt && \
+    python -m spacy download en_core_web_sm
+
+COPY . /app
+
+ENV PYTHONUNBUFFERED=1
+# Default command can be overridden by docker-compose
+CMD ["python", "-m", "scripts.run", "train", "--config", "configs/default.yaml"]
